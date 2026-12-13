@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>BCA V easy notes</title>
-<meta name="claude:search" content="A study app for BCA semester V (AI-ML) exams with every subject in one place, written in simple Hinglish with English points to write in the exam. It looks like a delivery app: a frosted-glass header with a big search bar, colourful subject tiles with icons and progress, rounded cards and a bottom navigation bar. Each topic has a diagram, a quiz and a tick box, and a subject shows Completed once every topic is ticked. An Exam Q&amp;A tab lists likely long-answer questions in the university paper pattern, with model answers to reveal and a mock-paper countdown timer. Also a revision app, exam notes or question bank.">
+<meta name="claude:search" content="A study app for BCA semester V (AI-ML) exams with every subject in one place, written in simple Hinglish with English points to write in the exam. It looks like a delivery app: a frosted-glass header with a big search bar, colourful subject tiles with icons and progress, rounded cards and a bottom navigation bar. Each topic has a diagram, a quiz and a tick box, and a subject shows Completed once every topic is ticked. An Exam Q&amp;A tab lists likely long-answer questions in the university paper pattern, with model answers to reveal and a mock-paper countdown timer, and an AI box writes exam-style answers to any question. Also a revision app, exam notes or question bank.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -20,16 +20,18 @@
 --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-padding-top:140px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font);overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 var(--font);overflow-x:clip;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
 .wrapx{max-width:1080px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-.read{max-width:880px}
+.read{max-width:780px}
+b,strong{font-weight:700}
 h1,h2,h3,h4{margin:0;line-height:1.15;letter-spacing:-.01em}
 h1{font-size:clamp(26px,5vw,34px);font-weight:800}
 h2{font-size:clamp(20px,3vw,24px);font-weight:800}
-h3{font-size:clamp(19px,2.4vw,22px);font-weight:800}
+h3{font-size:clamp(20px,2.6vw,23px);font-weight:800;line-height:1.25}
 h4{font-size:13px;font-weight:800;color:var(--brand);margin-bottom:6px;letter-spacing:0}
-p{margin:0 0 12px}
+p{margin:0 0 14px}
 a{color:var(--brand)}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -124,25 +126,28 @@ button:focus-visible,input:focus-visible,a:focus-visible,label:focus-within{outl
 .uh em{font-style:normal;color:var(--brand)}
 .uc{flex:none;font-size:13px;font-weight:800;padding:5px 11px;border-radius:99px;background:var(--card);color:var(--mute);box-shadow:var(--sh)}
 .uc.full{background:var(--good);color:#fff}
-.topic{padding:18px;margin-bottom:14px}
+.topic{padding:22px 20px;margin-bottom:18px}
 .tno{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--brandsoft);color:var(--brand);margin-bottom:8px}
-.topic>h3{margin-bottom:12px}
+.topic>h3{margin-bottom:14px}
 .def{border-left:4px solid var(--brand);background:var(--brandsoft);border-radius:4px 14px 14px 4px;padding:12px 14px}
-.def p{margin:0;font-size:16.5px;font-weight:600}
-.sam{margin-top:12px;border-radius:14px;background:var(--soft)}
+.def p{margin:0;font-size:17.5px;line-height:1.6;font-weight:500}
+.sam{margin-top:14px;border-radius:14px;background:var(--soft)}
 .sam summary{cursor:pointer;min-height:46px;display:flex;align-items:center;padding:0 14px;font-weight:800;font-size:14px;color:var(--brand)}
 .sam[open]{padding-bottom:12px}
-.sam p{margin:0 14px 10px}
+.sam p{margin:0 16px 12px;line-height:1.7}
+.sam ul{margin:0 16px 12px;padding-left:20px;line-height:1.6}
+.sam li{margin:8px 0}
 .sam p:last-child{margin-bottom:0}
-.kp{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr);gap:4px 14px;padding:9px 0;border-top:1px solid color-mix(in srgb,var(--brand) 18%,transparent)}
+.kp{padding:12px 0;border-top:1px solid color-mix(in srgb,var(--brand) 20%,transparent);line-height:1.6}
+.kp>b{display:block;font-weight:800;margin-bottom:3px}
+.kp>span{display:block}
+.kp ul{margin:2px 0 0;padding-left:20px}
+.kp li{margin:5px 0}
 .kp:first-of-type{border-top:0}
-.kp b{font-weight:800}
-.kp.nl1{grid-template-columns:minmax(0,1fr)}
-.kp.nl1 span::before{content:"• ";color:var(--brand);font-weight:800}
-@media(max-width:560px){.kp{grid-template-columns:minmax(0,1fr)}}
+.kp.nl1>span::before{content:"• ";color:var(--brand);font-weight:800}
 .dg{margin:16px 0 0;padding:14px;border-radius:16px;background:var(--bg);border:1px solid var(--rule)}
 .dg figcaption{color:var(--mute);font-size:13px;font-weight:600;margin-top:10px}
-.ex{background:var(--brandsoft);border-radius:16px;padding:14px 16px;margin-top:14px}
+.ex{background:var(--brandsoft);border-radius:16px;padding:16px 18px;margin-top:16px}
 .ex ul{margin:0;padding-left:18px}
 .ex li{margin:5px 0}
 code{font:14px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
@@ -212,14 +217,36 @@ code{font:14px/1.4 ui-monospace,Consolas,monospace;overflow-wrap:anywhere}
 .qa .btn.soft{width:100%}
 .ans{margin-top:14px;padding-top:4px;border-top:1.5px dashed var(--rule)}
 .ans h4{margin:16px 0 6px;font-size:15px}
-.ans ul,.ans ol{padding-left:20px;margin:0 0 10px}
-.ans li{margin:4px 0}
+.ans ul,.ans ol{padding-left:20px;margin:0 0 12px;line-height:1.6}
+.ans p{line-height:1.7}
+.ans li{margin:6px 0}
 .orsep{display:flex;align-items:center;gap:12px;margin:12px 0;font-weight:800;color:var(--mute);font-size:13px}
 .orsep::before,.orsep::after{content:"";flex:1;border-top:1.5px dashed var(--rule)}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 10px;background:var(--card)}
 table.wide{min-width:560px}
 th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
 th{background:var(--brandsoft);font-weight:800}
+/* ai */
+#na,.aibtn{display:none!important}
+body.ai-on #na{display:flex!important}body.ai-on #ns{display:none}
+body.ai-on .aibtn{display:inline-flex!important}
+.aicard{display:none;margin-top:16px;padding:16px 18px;border-radius:24px;background:linear-gradient(135deg,#1F2937,#0F172A);color:#fff;text-decoration:none;align-items:center;gap:14px;box-shadow:var(--sh)}
+body.ai-on .aicard{display:flex}
+.aicard b{display:block;font-size:17px;font-weight:800}
+.aicard small{display:block;color:rgba(255,255,255,.8);font-weight:600;font-size:13px}
+.aicard .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:rgba(255,255,255,.14);flex:none}
+.aicard .go{margin-left:auto;font-weight:800;color:#FFB070}
+#aiq{display:block;width:100%;min-height:110px;resize:vertical;padding:12px 14px;border-radius:14px;border:1.5px solid var(--rule);background:var(--card);color:var(--ink);font:600 16px/1.45 var(--font)}
+#aiq:focus{border-color:var(--brand);outline:0}
+.aiform{padding:16px;margin-top:16px}
+.aiform h4{margin-top:14px}
+.aiform .chips{padding:0}
+.aiout{padding:18px;margin-top:14px}
+.aiout .ans{border-top:0;margin-top:0;padding-top:0}
+.ainote{color:var(--mute);font-size:13px;font-weight:600;margin:10px 0 0}
+.aihist button{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--rule);padding:12px 0;min-height:44px;color:var(--ink);font:700 15px var(--font);cursor:pointer}
+.aihist button small{display:block;color:var(--mute);font-weight:600;font-size:13px}
+.tq+.aibtn,.ex+.aibtn,.qa .aibtn{margin-top:10px}
 /* bottom nav, toast */
 .bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom,0px));width:min(calc(100% - 24px),460px);display:grid;grid-template-columns:repeat(5,1fr);gap:2px;border-radius:22px;padding:6px;z-index:10;border:1px solid var(--edge);box-shadow:0 10px 30px rgba(16,24,40,.16)}
 .bnav a,.bnav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:52px;border:0;background:none;color:var(--mute);font:700 12px var(--font);text-decoration:none;border-radius:16px;cursor:pointer}
@@ -321,6 +348,7 @@ th{background:var(--brandsoft);font-weight:800}
     <path d="M80 6l46 16-46 16-46-16z" fill="#1B1D21"/><path d="M60 29v11c0 5 9 8 20 8s20-3 20-8V29l-20 7z" fill="#2B2E35"/><path d="M126 22v18" stroke="#FFD23F" stroke-width="3" stroke-linecap="round"/><circle cx="126" cy="42" r="4" fill="#FFD23F"/>
    </svg>
   </section>
+  <a class="aicard" href="#ai"><span class="ico"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg></span><span><b>AI se poocho</b><small>Koi bhi sawal likho, exam-style answer turant</small></span><span class="go">→</span></a>
   <div class="sec"><h2>Exam-ready Q&amp;A</h2><small>Paper pattern wale sawal + answers</small></div>
   <div id="qalist" class="qgrid"></div>
   <div class="chips" role="group" aria-label="Elective">
@@ -339,6 +367,7 @@ th{background:var(--brandsoft);font-weight:800}
  <a href="#" id="nh" class="on"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Home</a>
  <button type="button" id="ns" data-nav="search"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>Search</button>
  <a href="#lsm" id="nc"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h6a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H3zM21 5h-6a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h7z"/></svg>Padho</a>
+ <a href="#ai" id="na"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3l1.8 4.7 4.7 1.8-4.7 1.8L11 16l-1.8-4.7L4.5 9.5l4.7-1.8z"/><path d="M18.5 14l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>AI</a>
  <a href="#lsm-qa" id="nq"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><path d="M12 17h.01"/></svg>Q&amp;A</a>
  <a href="plan.html" id="np"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Plan</a>
 </nav>
@@ -393,8 +422,8 @@ SUBS.forEach(S=>S.units.forEach((u,i)=>u.topics.forEach((t,j)=>{t.id=`${S.id}-${
 const EX=window.EXAM||{},QAS={};
 for(const [sid,X] of Object.entries(EX))(X.units||[]).forEach((pair,j)=>pair.forEach((q,k)=>{QAS[`${sid}-${j+1}-${k+1}`]=q}));
 const qaN=S=>((EX[S.id]||{}).units||[]).reduce((s,p)=>s+p.length,0);
-let st={k:{},el:'A',q:{},tq:{},qa:{},last:''};
-try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){for(const f of ['k','q','tq','qa'])if(v[f]&&typeof v[f]==='object')st[f]=v[f];if(EL[v.el])st.el=v.el;if(typeof v.last==='string')st.last=v.last}}catch(e){}
+let st={k:{},el:'A',q:{},tq:{},qa:{},ai:[],last:'',hi:true};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){for(const f of ['k','q','tq','qa'])if(v[f]&&typeof v[f]==='object')st[f]=v[f];if(Array.isArray(v.ai))st.ai=v.ai.filter(x=>x&&typeof x.q==='string'&&typeof x.a==='string').slice(0,10);if(EL[v.el])st.el=v.el;if(typeof v.last==='string')st.last=v.last;if(typeof v.hi==='boolean')st.hi=v.hi}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -483,8 +512,11 @@ function setTick(id,on){
 
 /* ---------- subject ---------- */
 const DEFS=window.DEFS||{};
-const kp=(e,skipDef)=>(e||[]).filter((x,i)=>!(skipDef&&i===0&&/^\*\*Definition/.test(x))).map(x=>{const m=/^\*\*(.+?):\*\*\s*([\s\S]*)$/.exec(x);return m?`<div class="kp"><b>${fmt(m[1])}</b><span>${fmt(m[2])}</span></div>`:`<div class="kp nl1"><span>${fmt(x)}</span></div>`}).join('');
-const topic=t=>`<article class="topic card" id="t-${t.id}"><span class="tno">Topic ${t.no}</span><h3>${fmt(t.t)}</h3>${DEFS[t.id]?`<div class="def"><h4>Definition</h4><p>${fmt(DEFS[t.id])}</p></div>`:''}<details class="sam"><summary>Aasan bhasha me samjho (Hinglish)</summary>${String(t.s).split('\n').map(p=>`<p>${fmt(p)}</p>`).join('')}</details>${[].concat(t.g||[]).map(fig).join('')}<div class="ex"><h4>Exam notes: important points</h4>${kp(t.e,!!DEFS[t.id])}</div>${t.code?`<div class="code"><button type="button" class="copy">Copy</button><pre><code>${esc(t.code)}</code></pre></div>`:''}${t.k?`<p class="trick">${fmt(t.k)}</p>`:''}${t.qz.length?`<div class="tq" data-tq="${t.id}">${tqStart(t)}</div>`:''}<label class="got"><input type="checkbox" data-k="${t.id}"${st.k[t.id]?' checked':''}> Samajh aa gaya</label></article>`;
+const parts=t=>String(t).split(/;\s+/).map(x=>x.trim()).filter(Boolean);
+const kpBody=t=>{const p=parts(t);return p.length>=2?`<ul>${p.map(x=>`<li>${fmt(x)}</li>`).join('')}</ul>`:`<span>${fmt(t)}</span>`};
+const kp=(e,skipDef)=>(e||[]).filter((x,i)=>!(skipDef&&i===0&&/^\*\*Definition/.test(x))).map(x=>{const m=/^\*\*(.+?):\*\*\s*([\s\S]*)$/.exec(x);if(m)return `<div class="kp"><b>${fmt(m[1])}</b>${kpBody(m[2])}</div>`;return parts(x).length>=2?`<div class="kp">${kpBody(x)}</div>`:`<div class="kp nl1"><span>${fmt(x)}</span></div>`}).join('');
+const samP=p=>{const re=/\*\*[^*]+?(?::\*\*|\*\*\s*[=:])/g,at=[];let m;while((m=re.exec(p)))at.push(m.index);if(at.length<3)return `<p>${fmt(p)}</p>`;const head=p.slice(0,at[0]).trim();return (head?`<p>${fmt(head)}</p>`:'')+`<ul>${at.map((s,i)=>`<li>${fmt(p.slice(s,i+1<at.length?at[i+1]:p.length).trim())}</li>`).join('')}</ul>`};
+const topic=t=>`<article class="topic card" id="t-${t.id}"><span class="tno">Topic ${t.no}</span><h3>${fmt(t.t)}</h3>${DEFS[t.id]?`<div class="def"><h4>Definition</h4><p>${fmt(DEFS[t.id])}</p></div>`:''}<details class="sam"${st.hi?' open':''}><summary>Aasan bhasha me samjho (Hinglish)</summary>${String(t.s).split('\n').map(samP).join('')}</details>${[].concat(t.g||[]).map(fig).join('')}<div class="ex"><h4>Exam notes: important points</h4>${kp(t.e,!!DEFS[t.id])}</div><button type="button" class="btn soft aibtn" data-aiq="${esc(`Explain the topic "${t.t}" in simple words with its definition, key points and an example.`)}" data-aisid="${t.id.split('-')[0]}" data-aimk="5">AI se aur samjho</button>${t.code?`<div class="code"><button type="button" class="copy">Copy</button><pre><code>${esc(t.code)}</code></pre></div>`:''}${t.k?`<p class="trick">${fmt(t.k)}</p>`:''}${t.qz.length?`<div class="tq" data-tq="${t.id}">${tqStart(t)}</div>`:''}<label class="got"><input type="checkbox" data-k="${t.id}"${st.k[t.id]?' checked':''}> Samajh aa gaya</label></article>`;
 function shd(){
  const S=cur,d=done(S),n=total(S),p=n?Math.round(100*d/n):0,el=$('#shd');if(!el)return;
  el.innerHTML=`<section class="shero"><div class="ico">${ic(ICO[S.id]||'')}</div><div><span class="lvl">${level(S)}</span><h1>${esc(S.name)}</h1><p>${esc(S.why)}</p><div class="hbar"><i style="width:${p}%"></i></div><small>${d} of ${n} topics samajh aa gaye</small></div>${isDone(S)?'<div class="okpill">Completed ✓<span>Badhai! Ab "Exam me likho" points copy band karke likh ke revise karo.</span></div>':''}</section>`;
@@ -495,7 +527,7 @@ function subjView(S,mode){
  cur=S;st.last=S.id;save();
  const A=active(),i=A.indexOf(S),nx=A[i+1],ul=S.ul||'Unit',[c,b]=colr(S),el=$('#subj');
  el.style.setProperty('--tc',c);el.style.setProperty('--tb',b);
- el.innerHTML=`<header class="top glass"><div class="wrapx read srow"><a class="iconbtn" href="#" aria-label="Saare subjects">${ic(BACK)}</a><div class="stt"><b>${esc(S.name)}</b><small>${esc(S.code)} · ${esc(S.marks)}</small></div><div class="ring sm" id="sring" role="img" aria-label="Subject progress"><span></span></div></div><nav class="wrapx read unav" aria-label="${ul}s">${S.units.map((u,j)=>`<button type="button" class="chip" data-u="${j}">${ul} ${j+1}</button>`).join('')}${!qa&&pool(S).length?'<button type="button" class="chip qc" data-sqs="10">Quiz do</button>':''}</nav></header><main class="wrapx read"><div id="shd"></div>${segHTML(S,qa)}${qa?qaHTML(S,nx):`<div class="card intro"><p>${fmt(S.intro)}</p><div class="first"><h4>Time kam ho to pehle ye padho</h4><ol>${S.first.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol></div></div><div id="sq"></div>${S.units.map((u,j)=>`<section class="unit" id="u-${j}"><div class="uh"><h2><em>${ul} ${j+1}</em> · ${fmt(u.t)}</h2><span class="uc" data-uc="${j}"></span></div>${u.topics.map(topic).join('')}</section>`).join('')}<div class="next"><a class="btn" href="#">← Saare subjects</a>${pool(S).length?'<button type="button" class="btn soft" data-sqs="10">Subject quiz do</button>':''}${nx?`<a class="btn main" href="#${nx.id}">Agla: ${esc(nx.short)} →</a>`:''}</div>`}</main>`;
+ el.innerHTML=`<header class="top glass"><div class="wrapx read srow"><a class="iconbtn" href="#" aria-label="Saare subjects">${ic(BACK)}</a><div class="stt"><b>${esc(S.name)}</b><small>${esc(S.code)} · ${esc(S.marks)}</small></div><div class="ring sm" id="sring" role="img" aria-label="Subject progress"><span></span></div></div><nav class="wrapx read unav" aria-label="${ul}s">${qa?'':`<button type="button" class="chip" data-hi aria-pressed="${st.hi}">Hinglish ${st.hi?'ON':'OFF'}</button>`}${S.units.map((u,j)=>`<button type="button" class="chip" data-u="${j}">${ul} ${j+1}</button>`).join('')}${!qa&&pool(S).length?'<button type="button" class="chip qc" data-sqs="10">Quiz do</button>':''}</nav></header><main class="wrapx read"><div id="shd"></div>${segHTML(S,qa)}${qa?qaHTML(S,nx):`<div class="card intro"><p>${fmt(S.intro)}</p><div class="first"><h4>Time kam ho to pehle ye padho</h4><ol>${S.first.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol></div></div><div id="sq"></div>${S.units.map((u,j)=>`<section class="unit" id="u-${j}"><div class="uh"><h2><em>${ul} ${j+1}</em> · ${fmt(u.t)}</h2><span class="uc" data-uc="${j}"></span></div>${u.topics.map(topic).join('')}</section>`).join('')}<div class="next"><a class="btn" href="#">← Saare subjects</a>${pool(S).length?'<button type="button" class="btn soft" data-sqs="10">Subject quiz do</button>':''}${nx?`<a class="btn main" href="#${nx.id}">Agla: ${esc(nx.short)} →</a>`:''}</div>`}</main>`;
  shd();
  if(qa){qcount(S);tmSync(S)}else{ucount(S);sq=null;sqRender()}
 }
@@ -511,7 +543,7 @@ function tmShow(){const c=$('#clock');if(c)c.textContent=fmtT(tm.left);const b=$
 function tmStop(){clearInterval(tm.id);tm.run=false}
 function qaHTML(S,nx){
  const X=EX[S.id],m=X.m,tot=X.total||70,mins=X.mins||180,per=Math.floor((mins-15)/5),pages=m>=14?'3–4 page':'1.5–2 page';
- const card=(q,j,k)=>{const id=`${S.id}-${j+1}-${k+1}`;return `<article class="qa card" id="q-${id}"><div class="qh"><span class="qn">Q${j*2+k+1}</span><span class="tag">${m} marks</span><span class="tag">Unit ${j+1}</span></div><h3>${fmt(q.q)}</h3><p class="qhint"><b>Kya likhna hai:</b> ${fmt(q.h)}</p><button type="button" class="btn soft" data-ans="${id}" aria-expanded="false">Answer dekho</button><div class="ans" id="a-${id}" hidden></div><label class="got"><input type="checkbox" data-qa="${id}"${st.qa[id]?' checked':''}> Ye answer aata hai</label></article>`};
+ const card=(q,j,k)=>{const id=`${S.id}-${j+1}-${k+1}`;return `<article class="qa card" id="q-${id}"><div class="qh"><span class="qn">Q${j*2+k+1}</span><span class="tag">${m} marks</span><span class="tag">Unit ${j+1}</span></div><h3>${fmt(q.q)}</h3><p class="qhint"><b>Kya likhna hai:</b> ${fmt(q.h)}</p><button type="button" class="btn soft" data-ans="${id}" aria-expanded="false">Answer dekho</button><div class="ans" id="a-${id}" hidden></div><button type="button" class="btn aibtn" data-aiq="${esc(q.q)}" data-aisid="${S.id}" data-aimk="${m}">AI se doosra answer</button><label class="got"><input type="checkbox" data-qa="${id}"${st.qa[id]?' checked':''}> Ye answer aata hai</label></article>`};
  return `<details class="card pat"${Object.keys(st.qa).some(k=>k.startsWith(S.id+'-'))?'':' open'}><summary>Paper pattern aur ${m} marks ka answer kaise likhein</summary><div class="pbody">${X.note?`<p class="warn">${fmt(X.note)}</p>`:''}<ul><li><b>${tot} marks, ${mins/60} ghante:</b> 10 sawal, har unit se 2 (OR). Har unit se 1 karna hai, kul 5. Har sawal ${m} marks.</li><li><b>Time:</b> har sawal lagbhag ${per} min, aakhri 15 min revision.</li><li><b>Length:</b> har answer ${pages}.</li></ul><h4>Sawal ka word dekho</h4>${tbl([['Word','Kya likhna hai'],['Discuss / Explain','Detail me, diagram ke saath, 6–8 headings'],['Define the following (a)(b)','Dono part barabar: definition, diagram, points, example'],['Distinguish / Differentiate / Compare','Table: 6–8 basis'],['Justify / Need of','Importance, benefits, example, conclusion'],['Illustrate / Compute','Diagram + har part ka explanation'],['Interpret types','Har type: meaning + example']])}<h4>${m} marks ka format</h4><ol><li>Introduction ya definition (2–3 line)</li><li>Diagram (box, flow ya table)</li><li>6–8 headings: types, characteristics, functions ya steps</li><li>Example</li><li>Advantages ya limitations (agar fit ho)</li><li>Conclusion (1–2 line)</li></ol></div></details><div class="sqbox intro" style="margin-top:14px"><div><h3>Mock paper: ${mins/60} ghante</h3><p class="mu" id="qaprog"></p></div><div class="row" style="margin:0"><span class="clock" id="clock">${fmtT(tmFull(S.id))}</span><button type="button" class="btn main" data-tm="go">Start</button><button type="button" class="btn" data-tm="reset">Reset</button></div></div>${X.units.map((pair,j)=>`<section class="unit" id="u-${j}"><div class="uh"><h2><em>Unit ${j+1}</em> · ${fmt((S.units[j]||{}).t||'')}</h2><span class="uc" data-qc="${j}"></span></div>${pair.map((q,k)=>card(q,j,k)).join('<div class="orsep">OR</div>')}</section>`).join('')}<div class="next"><a class="btn" href="#">← Saare subjects</a><a class="btn soft" href="#${S.id}">Notes padho</a>${nx?`<a class="btn main" href="#${nx.id}${EX[nx.id]?'-qa':''}">Agla: ${esc(nx.short)} →</a>`:''}</div>`;
 }
 function qcount(S){
@@ -523,16 +555,89 @@ function ucount(S){S.units.forEach((u,j)=>{const el=document.querySelector(`[dat
 let tt;
 function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>{t.hidden=true},3500)}
 
+/* ---------- ai (claude.ai only, via the sample capability) ---------- */
+let SAMPLE=null,aiTried=false,aiPre=null,aiCtl=null,aiLast=null;
+const listHTML=l=>`<${l.t}>${l.i.map(x=>`<li>${fmt(x)}</li>`).join('')}</${l.t}>`;
+const mdTbl=rows=>{const c=rows.filter(r=>!/^\s*\|?\s*:?-{2,}/.test(r)).map(r=>r.trim().replace(/^\|/,'').replace(/\|$/,'').split('|').map(x=>x.trim()));return c.length?tbl(c):''};
+const md=t=>{let h='',list=null,tb=null,code=null;const fl=()=>{if(list){h+=listHTML(list);list=null}if(tb){h+=mdTbl(tb);tb=null}};
+ for(const raw of String(t||'').split('\n')){const l=raw.replace(/\s+$/,'');let m;
+  if(code!==null){if(/^\s*```/.test(l)){h+=`<div class="code"><pre><code>${esc(code.join('\n'))}</code></pre></div>`;code=null}else code.push(raw);continue}
+  if(/^\s*```/.test(l)){fl();code=[];continue}
+  if(/^\s*\|/.test(l)){if(list){h+=listHTML(list);list=null}(tb=tb||[]).push(l);continue}
+  if(tb){h+=mdTbl(tb);tb=null}
+  if((m=/^#{1,4}\s+(.*)/.exec(l))){fl();h+=`<h4>${fmt(m[1])}</h4>`}
+  else if((m=/^\s*[-*•]\s+(.*)/.exec(l))){if(!list||list.t!=='ul'){fl();list={t:'ul',i:[]}}list.i.push(m[1])}
+  else if((m=/^\s*\d+[.)]\s+(.*)/.exec(l))){if(!list||list.t!=='ol'){fl();list={t:'ol',i:[]}}list.i.push(m[1])}
+  else if(!l.trim())fl();
+  else{fl();h+=`<p>${fmt(l)}</p>`}}
+ if(code!==null)h+=`<div class="code"><pre><code>${esc(code.join('\n'))}</code></pre></div>`;
+ fl();return h};
+const aiLen=m=>m>=14?'about 450-600 words':m>=7?'about 250-350 words':m>=5?'about 150-200 words':'about 50-80 words';
+const aiPrompt=(q,S,m)=>`You are a friendly exam tutor for a BCA semester V (AI-ML) student at an Indian university.${S?`\nSubject: ${S.name} (${S.code}).\nSyllabus by unit:\n${S.units.map((u,i)=>`Unit ${i+1}: ${u.t} - ${u.topics.map(t=>t.t).join('; ')}`).join('\n')}`:''}
+
+Exam pattern: end-term paper, 3 hours, 70 marks; the student attempts 5 questions, one from each unit. Examiners reward a clear definition, a diagram, headed points (types, characteristics, functions, steps, advantages), an example and a short conclusion.
+
+Write an exam-ready answer worth ${m} marks to this question:
+"""${q}"""
+
+Rules:
+- Write the answer in simple English that the student can reproduce in the exam, ${aiLen(m)}.
+- Structure: "## Introduction" with a 2-3 line definition; then a simple diagram drawn as a text flow with arrows (A → B → C) or a small table; then the main points under "##" headings with **bold** key terms; then "## Example" and "## Conclusion".${m<=2?' For a 2-mark answer, skip the diagram, headings and conclusion: give the definition and 2-3 key points.':''}
+- For distinguish, compare or differentiate questions, use a table written with | pipes |.
+- Use only "##" headings, "-" bullets, numbered lists, **bold** and | tables |. Use a code block only if the question needs code. No HTML.
+- Finish with "## Hinglish me samjho": 3-4 short lines in simple Hinglish (Roman Hindi) with an everyday example.
+- If the question is outside the syllabus or unclear, still answer helpfully and say which unit it is closest to.`;
+(async()=>{try{if(window.claude&&typeof window.claude.use==='function')SAMPLE=await window.claude.use('sample')}catch(e){SAMPLE=null}aiTried=true;if(SAMPLE)document.body.classList.add('ai-on');if(location.hash==='#ai')route()})();
+function aiView(){
+ cur=null;
+ const el=$('#subj'),A=active(),pre=aiPre||{};aiPre=null;
+ el.style.setProperty('--tc','#F25F0A');el.style.setProperty('--tb','#FFF0E5');
+ const sid=(A.find(S=>S.id===pre.sid)||A.find(S=>S.id===st.last)||A[0]||{}).id,m=pre.m||14;
+ const top=`<header class="top glass"><div class="wrapx read srow"><a class="iconbtn" href="#" aria-label="Home">${ic(BACK)}</a><div class="stt"><b>AI se poocho</b><small>Claude se exam-style answer likhwao</small></div></div></header>`;
+ if(!SAMPLE){el.innerHTML=top+`<main class="wrapx read"><div class="card aiform"><h3>${aiTried?'AI yahan nahi chalta':'AI load ho raha hai…'}</h3><p class="mu">${aiTried?'AI sirf Claude app me khule notes app pe chalta hai (claude.ai wala link). Is website pe notes, quiz aur Exam Q&amp;A sab chalte hain.':'Ek second ruko.'}</p><a class="btn" href="#">← Home</a></div></main>`;return}
+ el.innerHTML=top+`<main class="wrapx read"><div class="card aiform"><label for="aiq"><h4 style="margin-top:0">Sawal likho</h4></label><textarea id="aiq" placeholder="Jaise: Explain the servlet life cycle with a suitable diagram.">${esc(pre.q||'')}</textarea><h4>Subject</h4><div class="chips" role="group" aria-label="Subject">${A.map(S=>`<button type="button" class="chip" data-ais="${S.id}" aria-pressed="${S.id===sid}">${esc(S.short)}</button>`).join('')}</div><h4>Kitne marks ka answer</h4><div class="chips" role="group" aria-label="Marks">${[2,5,7,14].map(x=>`<button type="button" class="chip" data-aim="${x}" aria-pressed="${x===m}">${x} marks</button>`).join('')}</div><div class="row"><button type="button" class="btn main" id="aigo">Answer likho</button><button type="button" class="btn" id="aistop" hidden>Rokho</button></div><p class="ainote">AI kabhi-kabhi galti kar sakta hai. Answer ko notes aur Exam Q&amp;A se mila ke padho.</p></div><div id="aiout"></div>${st.ai.length?`<div class="card aiform aihist"><h4 style="margin-top:0">Pichhle sawal</h4>${st.ai.map((x,i)=>`<button type="button" data-aih="${i}">${esc(x.q)}<small>${esc((SUBS.find(S=>S.id===x.sid)||{}).short||'')} · ${esc(x.m)} marks</small></button>`).join('')}</div>`:''}</main>`;
+ if(!pre.q)$('#aiq').focus({preventScroll:true});
+}
+const aiOutCard=()=>`<div class="card aiout"><div class="ans" id="aitext"><p class="mu">Soch raha hai…</p></div><div class="row" id="aiact" hidden><button type="button" class="btn soft" id="aicopy">Copy</button><button type="button" class="btn" id="aisimple">Aur aasan karo</button><button type="button" class="btn" id="aimore" hidden>Aage likho</button></div></div>`;
+async function aiAsk(mode){
+ const out=$('#aiout');if(!out||!SAMPLE)return;
+ const q=($('#aiq').value||'').trim();
+ if(!mode&&q.length<5){$('#aiq').focus();return}
+ if(mode&&!aiLast)return;
+ const pick=k=>{const b=document.querySelector(`[${k}][aria-pressed="true"]`);return b?b.getAttribute(k):''};
+ const sid=pick('data-ais'),m=+pick('data-aim')||14,S=SUBS.find(x=>x.id===sid);
+ const input=mode?[{role:'user',content:aiLast.prompt},{role:'assistant',content:aiLast.text},{role:'user',content:mode==='simple'?'Explain the same answer again much more simply in Hinglish (Roman Hindi), in short points with an everyday example. Keep the key English terms.':'Continue the answer exactly from where it stopped. Do not repeat earlier text.'}]:aiPrompt(q,S,m);
+ if(aiCtl)aiCtl.abort();const ctl=aiCtl=new AbortController();
+ out.innerHTML=aiOutCard();$('#aigo').disabled=true;$('#aistop').hidden=false;
+ let raf=0,latest='';
+ const paint=()=>{raf=0;const b=$('#aitext');if(b)b.innerHTML=md(latest)||'<p class="mu">Soch raha hai…</p>'};
+ try{
+  const r=await SAMPLE(input,{signal:ctl.signal,modelTier:'default',onText:({text})=>{latest=text;if(!raf)raf=requestAnimationFrame(paint)}});
+  const prompt=mode?aiLast.prompt:input,text=mode==='more'?aiLast.text+'\n'+r.text:r.text;
+  aiLast={prompt,text};latest=text;paint();
+  if(!mode){st.ai.unshift({q,sid,m,a:r.text});st.ai=st.ai.slice(0,10);save()}
+  $('#aiact').hidden=false;$('#aimore').hidden=!r.truncated;
+ }catch(e){
+  const b=$('#aitext');if(!b)return;const c=e&&e.code;
+  if(c==='not_granted'){b.innerHTML='<p>AI ki permission nahi mili. Permission dekar dobara "Answer likho" dabao.</p>'}
+  else if(c==='rate_limited'){b.innerHTML='<p>Abhi bahut saare sawal ho gaye. 1–2 minute baad dobara try karo.</p>'}
+  else if(ctl.signal.aborted){b.innerHTML=(latest?md(latest):'')+'<p class="mu">Rok diya.</p>'}
+  else{b.innerHTML=(e&&e.text?md(e.text):'')+'<p>Kuch gadbad hui. Dobara try karo.</p>'}
+ }finally{if(aiCtl===ctl){aiCtl=null;const g=$('#aigo');if(g)g.disabled=false;const s=$('#aistop');if(s)s.hidden=true}}
+}
+
 /* ---------- routing and events ---------- */
 let pending=null,wantSearch=false;
 function nav(onSubj,mode){
  const qa=onSubj&&mode==='qa';
- $('#nh').classList.toggle('on',!onSubj);$('#nc').classList.toggle('on',onSubj&&!qa);$('#nq').classList.toggle('on',qa);
+ $('#nh').classList.toggle('on',!onSubj&&mode!=='ai');$('#nc').classList.toggle('on',onSubj&&!qa);$('#nq').classList.toggle('on',qa);$('#na').classList.toggle('on',mode==='ai');
  const nx=onSubj&&cur?cur:contSub();if(nx)$('#nc').href='#'+nx.id;
  const qs=(onSubj&&cur&&EX[cur.id])?cur:(EX[nx&&nx.id]?nx:active().find(S=>EX[S.id]));if(qs)$('#nq').href='#'+qs.id+'-qa';
 }
 function route(){
  tmStop();
+ if(location.hash==='#ai'){$('#home').hidden=true;$('#subj').hidden=false;aiView();nav(false,'ai');scrollTo(0,0);return}
+ if(aiCtl){aiCtl.abort();aiCtl=null}
  let h=decodeURIComponent(location.hash.slice(1)),mode='notes';
  if(h.endsWith('-qa')){h=h.slice(0,-3);mode='qa'}
  const S=SUBS.find(x=>x.id===h);
@@ -546,6 +651,15 @@ document.addEventListener('change',e=>{
 });
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 document.addEventListener('click',e=>{
+ const hi=e.target.closest('[data-hi]');if(hi){st.hi=!st.hi;save();document.querySelectorAll('details.sam').forEach(d=>{d.open=st.hi});hi.setAttribute('aria-pressed',String(st.hi));hi.textContent='Hinglish '+(st.hi?'ON':'OFF');return}
+ const pq=e.target.closest('[data-aiq]');if(pq){aiPre={q:pq.dataset.aiq,sid:pq.dataset.aisid,m:+pq.dataset.aimk||5};location.hash='ai';return}
+ const ac=e.target.closest('[data-ais],[data-aim]');if(ac){const k=ac.hasAttribute('data-ais')?'data-ais':'data-aim';document.querySelectorAll(`[${k}]`).forEach(b=>b.setAttribute('aria-pressed',String(b===ac)));return}
+ if(e.target.closest('#aigo')){aiAsk();return}
+ if(e.target.closest('#aistop')){if(aiCtl)aiCtl.abort();return}
+ if(e.target.closest('#aisimple')){aiAsk('simple');return}
+ if(e.target.closest('#aimore')){aiAsk('more');return}
+ const cp=e.target.closest('#aicopy');if(cp){try{navigator.clipboard.writeText(aiLast?aiLast.text:'').then(()=>{cp.textContent='Copied';setTimeout(()=>{cp.textContent='Copy'},1500)},()=>{cp.textContent='Copy failed'})}catch(err){cp.textContent='Copy failed'}return}
+ const hb=e.target.closest('[data-aih]');if(hb){const x=st.ai[+hb.dataset.aih];if(x){$('#aiq').value=x.q;document.querySelectorAll('[data-ais]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.ais===x.sid)));document.querySelectorAll('[data-aim]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.aim===+x.m)));aiLast={prompt:aiPrompt(x.q,SUBS.find(S=>S.id===x.sid),+x.m||14),text:x.a};$('#aiout').innerHTML=aiOutCard();$('#aitext').innerHTML=md(x.a);$('#aiact').hidden=false;$('#aiout').scrollIntoView({behavior:smooth()})}return}
  const ab=e.target.closest('[data-ans]');if(ab){const id=ab.dataset.ans,box=document.getElementById('a-'+id),q=QAS[id];if(box&&q){if(!box.innerHTML)box.innerHTML=ansHTML(q.a);box.hidden=!box.hidden;ab.setAttribute('aria-expanded',String(!box.hidden));ab.textContent=box.hidden?'Answer dekho':'Answer chhupao'}return}
  const tb=e.target.closest('[data-tm]');if(tb){if(tb.dataset.tm==='reset'){tmStop();tm.left=tmFull(tm.sid)}else if(tm.run){tmStop()}else if(tm.left>0){tm.run=true;tm.id=setInterval(()=>{tm.left=Math.max(0,tm.left-1);if(!tm.left){tmStop();toast('Time up! Ab answers se milao.')}tmShow()},1000)}tmShow();return}
  if(e.target.closest('[data-nav="search"]')){if(location.hash.length>1){wantSearch=true;location.hash=''}else{scrollTo(0,0);$('#q').focus()}return}
