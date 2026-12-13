@@ -392,6 +392,8 @@ body.ai-on .aicard{display:flex}
 <script src="data/q-dl.js"></script>
 <script src="data/q-java.js"></script>
 <script src="data/defs.js"></script>
+<script src="data/easy-a.js"></script>
+<script src="data/easy-b.js"></script>
 <script src="data/x-lsm.js"></script>
 <script src="data/x-nvd.js"></script>
 <script src="data/x-cloud.js"></script>
@@ -417,8 +419,8 @@ const ICO={
 const ic=(p,cls='ic')=>`<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
 const BACK='<path d="M15 5l-7 7 7 7"/>';
 const SUBS=(window.SUBJECTS||[]).slice().sort((a,b)=>a.rank-b.rank);
-const QZ=window.QUIZ||{},TOP={};
-SUBS.forEach(S=>S.units.forEach((u,i)=>u.topics.forEach((t,j)=>{t.id=`${S.id}-${i+1}-${j+1}`;t.no=`${i+1}.${j+1}`;t.qz=((QZ[S.id]||{})[`${i+1}-${j+1}`])||[];TOP[t.id]=t})));
+const QZ=window.QUIZ||{},TOP={},EZ=window.EASY||{};
+SUBS.forEach(S=>S.units.forEach((u,i)=>u.topics.forEach((t,j)=>{t.id=`${S.id}-${i+1}-${j+1}`;t.no=`${i+1}.${j+1}`;t.qz=((QZ[S.id]||{})[`${i+1}-${j+1}`])||[];if(Array.isArray(EZ[t.id])&&EZ[t.id].length)t.e=EZ[t.id];TOP[t.id]=t})));
 const EX=window.EXAM||{},QAS={};
 for(const [sid,X] of Object.entries(EX))(X.units||[]).forEach((pair,j)=>pair.forEach((q,k)=>{QAS[`${sid}-${j+1}-${k+1}`]=q}));
 const qaN=S=>((EX[S.id]||{}).units||[]).reduce((s,p)=>s+p.length,0);
