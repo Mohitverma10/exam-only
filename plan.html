@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BCA V exam prep plan</title>
+<meta name="claude:search" content="A day-by-day study planner for BCA semester V (AI-ML) exams starting 22 December, covering Advance Java, Cloud Computing, Next Gen AI, Deep Learning, an elective, Leadership and New Venture Development. Tick off study sessions, watch the countdown and progress, and browse unit-wise topics and high-yield exam questions for each subject. Laid out like a newspaper page with a red tab, a schedule grid and ruled panels. Also a revision timetable, exam countdown or study tracker.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10191e);--ink:light-dark(#121212,#e8eef1);--mute:light-dark(#55626a,#9db0ba);--red:light-dark(#e3120b,#ff4b3e);--slate:light-dark(#2e6f8e,#7cc0de);--pale:light-dark(#e3ecf0,#172630);--rule:light-dark(#cbd6dc,#2b3c45);--on:light-dark(#ffffff,#0c1418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.pale{background:var(--pale)}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,6vw,52px)}
+h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:8px}
+h3{font-size:22px;margin-top:4px}
+h4{font:600 14px/1.3 Inter,system-ui,sans-serif;color:var(--mute);margin:0 0 4px}
+p{margin:0 0 12px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:6px 12px;margin-bottom:20px}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:28px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:22px;margin-bottom:22px}
+.lede{color:var(--mute);margin:12px 0 0;max-width:64ch}
+.count b{display:block;font:600 clamp(64px,10vw,104px)/.9 "Source Serif 4",Georgia,serif;color:var(--red)}
+.count span{display:block;font-weight:600}
+#ptxt{font-weight:400;color:var(--mute);font-size:14px;margin-top:6px}
+.bar{height:10px;background:var(--pale);margin-top:14px}
+.bar i{display:block;height:100%;width:0;background:var(--slate);transition:width .3s}
+.pick{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:18px}
+.pick span{font-weight:600;margin-right:4px}
+.chip{min-height:44px;padding:0 16px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.scroll{overflow-x:auto}
+.g{display:grid;grid-template-columns:84px repeat(9,minmax(100px,1fr));min-width:984px;gap:4px}
+.dh{font-size:13px;color:var(--mute);padding:6px 8px;border-bottom:2px solid var(--ink)}
+.dh b{display:block;color:var(--ink);font-size:15px}
+.dh.now{background:var(--red);color:#fff;border-color:var(--red)}
+.dh.now b{color:#fff}
+.rh{font-size:13px;font-weight:600;color:var(--mute);align-self:center}
+.cell{min-height:76px;text-align:left;padding:8px 10px;border:0;background:var(--pale);color:var(--ink);font:14px/1.3 Inter,system-ui,sans-serif;cursor:pointer}
+.cell b{display:block;font-size:15px;margin-bottom:2px}
+.cell.done{background:var(--slate);color:var(--on)}
+.cell.empty{background:transparent;border:1px dashed var(--rule);cursor:default}
+.hint{color:var(--mute);font-size:14px;margin:10px 0 0}
+nav{display:flex;gap:24px;white-space:nowrap;border-top:1px solid var(--rule);margin-top:22px;padding-top:4px}
+nav a{flex:none;color:var(--ink);font-weight:600;text-decoration:none;padding:10px 0}
+nav a:hover{color:var(--red)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px;margin-top:20px}
+.day{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:32px}
+.day.today{border-top-color:var(--red)}
+.day header span{color:var(--mute);font-size:14px;font-weight:600}
+.day.today header span{color:var(--red)}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;border-top:1px solid var(--rule);cursor:pointer}
+.day header+.task{margin-top:10px}
+.task input{width:22px;height:22px;margin:3px 0 0;accent-color:var(--slate);cursor:pointer}
+.task small{display:block;font-size:13px;font-weight:600;color:var(--slate)}
+.task.done>span{color:var(--mute)}
+.task.done small::after{content:" · done"}
+#todaybox .day{border-top:0;padding-top:0;margin:0}
+#todaybox .task{font-size:17px}
+#todaybox .day h3{font-size:clamp(24px,3vw,30px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:20px 0 28px}
+.sh span{color:var(--mute);font-size:14px;font-weight:600}
+.sh h3{font-size:clamp(26px,3.4vw,34px);margin-bottom:18px}
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px}
+.units{list-style:none;margin:0;padding:0}
+.units li{border-top:1px solid var(--rule);padding:12px 0}
+.units b{display:block}
+.qs{margin:0;padding-left:24px}
+.qs li{padding:7px 0;border-top:1px solid var(--rule)}
+.qs li::marker{color:var(--red);font-weight:700}
+.three{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 36px;margin-top:20px}
+.three>div{border-top:2px solid var(--ink);padding-top:12px;margin-bottom:28px}
+.rows{list-style:none;margin:10px 0 0;padding:0}
+.rows li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:7px 0;border-top:1px solid var(--rule)}
+.rows b{font-weight:600;color:var(--slate)}
+.steps{margin:10px 0 0;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid var(--rule)}
+.steps li::before{content:counter(s);font:600 20px/1.2 "Source Serif 4",Georgia,serif;color:var(--red)}
+.foot{border-top:2px solid var(--ink);color:var(--mute);font-size:14px;padding-block:24px 40px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr);gap:8px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <span class="tab">BCA V · AI-ML · 2024–27</span>
+  <div class="top">
+   <div>
+    <h1>Exam prep plan</h1>
+    <p class="lede">Nine study days, 13 to 21 December, covering all seven theory papers in your syllabus. About eight hours a day in three sessions, with the last day kept for revision.</p>
+    <div class="pick" role="group" aria-label="Your elective">
+     <span>My elective (504):</span>
+     <button type="button" class="chip" id="el-A" data-el="A" aria-pressed="true">Full Stack</button>
+     <button type="button" class="chip" id="el-B" data-el="B" aria-pressed="false">Data Mining</button>
+     <button type="button" class="chip" id="el-C" data-el="C" aria-pressed="false">Graphics</button>
+    </div>
+   </div>
+   <div class="count">
+    <b id="left">9</b>
+    <span id="llab">days to the first paper</span>
+    <div class="bar"><i id="pbar"></i></div>
+    <span id="ptxt">0 sessions done</span>
+   </div>
+  </div>
+  <div class="scroll" id="strip"></div>
+  <p class="hint">Tap a block to jump to that day. Blocks fill in blue as you tick sessions off.</p>
+  <nav class="scroll"><a href="./">← Notes app</a><a href="#today">Today</a><a href="#schedule">Day by day</a><a href="#subjects">Subjects and questions</a><a href="#method">How to study</a></nav>
+ </div>
+</header>
+
+<section class="band pale" id="today"><div class="wrap" id="todaybox"></div></section>
+
+<section class="band" id="schedule">
+ <div class="wrap">
+  <h2>Day by day</h2>
+  <p class="lede">Each session is about three hours: study the topics, write short notes on one page per unit, then answer one question from memory. If a day slips, move the unfinished session into that day's evening or the revision day; don't skip a subject.</p>
+  <div class="days" id="days"></div>
+ </div>
+</section>
+
+<section class="band pale" id="subjects">
+ <div class="wrap">
+  <h2>Subjects and high-yield questions</h2>
+  <p class="lede">Unit topics from your syllabus, with the long-answer questions these units most often produce. Practise each one as a timed written answer, not just by reading.</p>
+  <div class="tabs" id="tabs" role="group" aria-label="Subject"></div>
+  <div id="sp"></div>
+ </div>
+</section>
+
+<section class="band" id="method">
+ <div class="wrap">
+  <h2>How to study and write</h2>
+  <div class="three">
+   <div>
+    <h3>Daily rhythm</h3>
+    <ul class="rows">
+     <li><b>9:00–12:00</b>Morning session</li>
+     <li><b>12:00–14:00</b>Lunch and a real break</li>
+     <li><b>14:00–17:00</b>Afternoon session</li>
+     <li><b>17:00–19:00</b>Walk, food, 20-minute skim of today's notes</li>
+     <li><b>19:00–21:00</b>Evening session</li>
+     <li><b>21:00–21:20</b>Blank-page recall: write all you remember from today, then check</li>
+     <li><b>23:00</b>Sleep. Seven hours is when memory sets.</li>
+    </ul>
+    <p class="hint">Work in 50-minute blocks with 10-minute breaks, phone in another room.</p>
+   </div>
+   <div>
+    <h3>Writing a long answer</h3>
+    <ol class="steps">
+     <li>Definition in two lines</li>
+     <li>A labelled diagram or architecture</li>
+     <li>Six to eight points, each with a short heading</li>
+     <li>An example, code snippet or worked numerical</li>
+     <li>A one-line conclusion or advantages</li>
+    </ol>
+    <p class="hint">Underline key terms. In a 3-hour, 70-mark paper that is about 2.5 minutes per mark. Start with the question you know best.</p>
+   </div>
+   <div>
+    <h3>Between papers</h3>
+    <ol class="steps">
+     <li>The day before a paper, read only that subject's one-page notes</li>
+     <li>Answer its high-yield questions aloud or in rough</li>
+     <li>Draw every diagram once and redo the numericals</li>
+     <li>On the morning of the paper: diagrams, formulas and keywords only, nothing new</li>
+    </ol>
+    <p class="hint">Once your date sheet is out, put each subject's revision on the day before its paper.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer class="band foot">
+ <div class="wrap">Topics are taken from the BCA V (AI-ML) 2024–27 detailed syllabus. The high-yield questions reflect common exam patterns for these units, so check them against your college's previous papers. Ticks are saved in this browser only.</div>
+</footer>
+
+<script>
+{
+const KEY='bca5-plan-v1';
+const $=s=>document.querySelector(s);
+const S={
+ java:{c:'BCA 501',n:'Advance Java Programming',sh:'Java',m:'70 external + 30 internal · 4 credits',
+  u:[['JDBC','Overview and architecture, the four driver types, connecting to databases, connection pooling, executing SQL, PreparedStatement and CallableStatement, batch processing'],
+   ['Servlets','Introduction, servlet life cycle, servlet containers, configuration and parameters, init and context parameters, handling form data, GET and POST, HTML forms with servlets'],
+   ['Java Server Pages','JSP life cycle, expressions and declarations, page directives, actions, implicit objects, standard and custom tag libraries, Expression Language'],
+   ['MVC, sessions and JSF','MVC pattern, separation of concerns, MVC in Java web apps, HttpSession and cookies, managing sessions, JSF architecture, managed beans and navigation'],
+   ['Spring and Hibernate','IoC and dependency injection, Spring AOP, Spring MVC configuration and request handling, ORM, Hibernate architecture and mapping, HQL']],
+  q:['Explain JDBC architecture and the four types of JDBC drivers. Which is preferred and why?',
+   'List the steps to connect a Java program to a database, with a code example.',
+   'Compare Statement, PreparedStatement and CallableStatement. What is batch processing?',
+   'Explain the servlet life cycle with a diagram.',
+   'Differentiate ServletConfig and ServletContext, and init parameters vs context parameters.',
+   'Differentiate GET and POST. Write a servlet that reads data from an HTML form.',
+   'Explain the JSP life cycle. How is JSP different from a servlet?',
+   'Explain JSP directives, standard actions and the nine implicit objects.',
+   'What is session tracking? Explain cookies, HttpSession, URL rewriting and hidden form fields.',
+   'Explain the MVC design pattern and how it is implemented in a Java web application.',
+   'Explain IoC and dependency injection in Spring, with the types of DI. What is AOP?',
+   'Explain Hibernate architecture, ORM and HQL. How is HQL different from SQL?']},
+ cloud:{c:'BCA 502',n:'Cloud Computing',sh:'Cloud',m:'70 external + 30 internal · 4 credits',
+  u:[['Introduction','Cloud in a nutshell, enabling technologies, history, vision, characteristics and components, migration challenges, risks and approaches, ethical issues, business impact and economics, networking support, ubiquitous cloud and IoT'],
+   ['Architecture and programming','Cloud reference model, layers and types of clouds, service models, data-centre design and interconnection, compute and storage cloud design, MapReduce, Hadoop, high-level cloud languages, Google App Engine programming'],
+   ['Virtualization','Definition and benefits, implementation levels, structures, tools and mechanisms, VMware, KVM, Xen, CPU, memory and I/O virtualization, virtual clusters, server, desktop, network and data-centre virtualization'],
+   ['Securing the cloud','Security fundamentals and services, design principles, policy, security challenges and architecture, legal issues, business continuity and disaster recovery, risk mitigation, threats, SLA, trust management'],
+   ['Cloud platforms','Amazon Web Services, Google App Engine, Microsoft Azure, Aneka, integrating private and public clouds; applications in protein structure prediction, data analysis, satellite image processing, CRM']],
+  q:['Define cloud computing. Explain its essential characteristics, advantages and limitations.',
+   'Explain the service models (IaaS, PaaS, SaaS) and deployment models with examples.',
+   'Explain the cloud reference model or layered cloud architecture with a diagram.',
+   'What are the challenges, risks and approaches for migrating into the cloud?',
+   'Explain MapReduce with a word-count example. Describe the Hadoop architecture.',
+   'What is virtualization? Explain its implementation levels and benefits.',
+   'Compare Type 1 and Type 2 hypervisors. Write short notes on VMware, KVM and Xen.',
+   'Explain CPU, memory and I/O virtualization, and full vs para-virtualization.',
+   'Explain cloud security challenges and the cloud security architecture.',
+   'What is an SLA? Explain its components, and trust management in the cloud.',
+   'Explain business continuity and disaster recovery in the cloud.',
+   'Compare AWS, Google App Engine and Microsoft Azure. Explain the Aneka platform.']},
+ ngai:{c:'BCA AIML 503',n:'Next Gen AI',sh:'Next Gen AI',m:'70 external + 30 internal · 3 credits',
+  u:[['Foundations of next-gen AI','Evolution of AI, symbolic, statistical and connectionist AI, ML fundamentals, deep learning architecture, foundation models and LLMs, prompt engineering, PyTorch, TensorFlow, Hugging Face, GPU, TPU and cloud AI'],
+   ['Generative AI and foundation models','Transformers and attention, GPT, LLaMA, Gemini, Claude, retrieval-augmented generation, multimodal AI, AI agents, diffusion models, image, audio and video generation, fine-tuning, PEFT, LoRA, model evaluation'],
+   ['Intelligent autonomous systems','Reinforcement learning, multi-agent systems, agentic AI architecture, robotics and autonomous vehicles, digital twins, Edge AI and TinyML, IoT and smart cities, federated learning, cyber-physical systems'],
+   ['Responsible, secure and explainable AI','Explainable AI, responsible AI principles, ethics and fairness, bias detection and mitigation, privacy-preserving AI, AI security, adversarial ML, governance and regulation, green AI'],
+   ['Applications and future AI','Healthcare, finance, smart manufacturing, cybersecurity, space and defence, humanoid robots, quantum AI, neuromorphic computing, human-AI collaboration, AGI, research trends']],
+  q:['Trace the evolution of AI. Compare symbolic, statistical and connectionist AI.',
+   'What are foundation models and large language models? How are they trained?',
+   'What is prompt engineering? Explain zero-shot, few-shot and chain-of-thought prompting.',
+   'Explain the transformer architecture and the self-attention mechanism with a diagram.',
+   'What is retrieval-augmented generation (RAG)? Explain its pipeline and advantages.',
+   'Compare full fine-tuning, PEFT and LoRA.',
+   'Explain how diffusion models generate images.',
+   'Explain reinforcement learning, multi-agent systems and agentic AI architecture.',
+   'Write notes on Edge AI, TinyML and federated learning.',
+   'What is explainable AI? Explain SHAP and LIME.',
+   'Explain AI bias, fairness and adversarial attacks, and how each is mitigated.',
+   'Short notes: digital twins, quantum AI, neuromorphic computing, AGI.']},
+ dl:{c:'BCA AIML 505',n:'Deep Learning',sh:'Deep Learning',m:'70 external + 30 internal · 3 credits',
+  u:[['Artificial neural networks','The neuron, perceptrons, feed-forward networks, linear neurons and their limits, sigmoid, tanh and ReLU neurons, softmax output, training, gradient descent, delta rule and learning rates'],
+   ['Training deep networks','Gradient descent with sigmoid neurons, backpropagation, stochastic and mini-batch gradient descent, test and validation sets, overfitting and how to prevent it, networks in TensorFlow'],
+   ['Optimization','Local minima in error surfaces, model identifiability, spurious local minima, flat regions, momentum-based optimization, learning-rate adaptation'],
+   ['Convolutional networks','CNN architecture, batch normalization, building a CNN in TensorFlow, visualizing learning, embedding and representation learning'],
+   ['Autoencoders and sequence models','Autoencoder architecture, denoising and sparsity, recurrent neural networks, vanishing gradients, LSTM units, TensorFlow RNN primitives, attention']],
+  q:['Explain the perceptron and its learning rule. Why can a single perceptron not solve XOR?',
+   'Compare the sigmoid, tanh, ReLU and softmax activation functions.',
+   'Explain gradient descent, the delta rule and the role of the learning rate.',
+   'Derive the backpropagation algorithm for a feed-forward network.',
+   'Compare batch, stochastic and mini-batch gradient descent.',
+   'What is overfitting? Explain validation sets, dropout, regularization and early stopping.',
+   'Explain local minima, saddle points and flat regions in the error surface of deep networks.',
+   'Explain momentum and adaptive learning-rate methods: AdaGrad, RMSProp and Adam.',
+   'Explain CNN architecture: convolution, stride, padding and pooling. Compute an output size.',
+   'What is batch normalization and why does it speed up training?',
+   'Explain autoencoders, denoising autoencoders and sparse autoencoders.',
+   'Explain RNNs, the vanishing-gradient problem and how LSTM gates solve it.']},
+ lsm:{c:'BCA 506',n:'Leadership Skills & Management',sh:'Leadership',m:'70 external + 30 internal · 2 credits',
+  u:[['Leadership skills','What leadership is and why it matters, the ideal leader, traits and models, born or made, characteristics of effective leaders, leadership styles, motivation, teamwork, negotiation, networking'],
+   ['Managerial skills','Planning, organising teams, recruiting and retaining talent, delegation, coordination, conflict management; self concept, self-awareness, self-examination, self-regulation'],
+   ['Entrepreneurial skills','Meaning, classification and types of entrepreneurship, traits and competencies; business plan: problem identification, idea generation, idea validation, pitch making'],
+   ['Innovative leadership and design thinking','Emotional and social intelligence, human and artificial intelligence, culture for global leaders; design thinking: discovery, interpretation, ideation, experimentation, evolution; human-centred solutions'],
+   ['Ethics and integrity','Learning through biographies, what makes an individual great, leaders in difficult situations; importance of ethics, ethical decision-making, personal and professional codes of conduct']],
+  q:['What is leadership? Why is it important? Are leaders born or made?',
+   'Explain the different leadership styles with examples.',
+   'What are the key traits of an effective leader?',
+   'Explain motivation, teamwork, negotiation and networking as leadership skills.',
+   'Explain planning, delegation and conflict management as managerial skills.',
+   'What are self-awareness and self-regulation, and why do they matter for a manager?',
+   'Explain the types of entrepreneurship and the traits of an entrepreneur.',
+   'How do you build a business plan, from idea generation to pitch?',
+   'What is emotional and social intelligence in leadership?',
+   'Explain design thinking and its stages.',
+   'Why do ethics matter? Explain ethical decision-making with an example from a leader’s life.']},
+ nvd:{c:'VAC 002',n:'New Venture Development',sh:'New Venture',m:'35 external + 15 internal · 2 credits',
+  u:[['Entrepreneurship and creativity','Evolution of entrepreneurship, John Kao’s model, the entrepreneur’s role, task and personality, types and importance, creativity and innovation, what enhances or hinders creativity'],
+   ['Innovation and entry','Managerial responsibilities, creative teams, sources of innovation, recognising opportunities, entry strategies, franchising: types, advantages, disadvantages, evaluation checklist'],
+   ['Feasibility and business plan','Marketing, technical and financial feasibility, industry and competitor analysis, financial strength and viability, writing a business plan, building a business model'],
+   ['Legal, team and ownership','Ethical and legal foundation, the venture team, leadership, corporate and social entrepreneurship, strategic planning steps, forms of ownership, managing growth, valuation, harvesting and exit'],
+   ['Funding','Traditional finance, loan syndication, consortium finance, commercial banks, loan appraisal, venture capital, angel investment, crowdfunding, bootstrapping, incubators, government grants and schemes for start-ups and MSMEs']],
+  q:['Trace the evolution of entrepreneurship. Explain John Kao’s model.',
+   'Differentiate creativity and innovation. What enhances or hinders creativity in an organisation?',
+   'Explain the entry strategies for a new venture.',
+   'What is franchising? Explain its types, advantages and disadvantages.',
+   'Explain feasibility analysis: marketing, technical and financial.',
+   'How do you write a business plan? What makes a business model effective?',
+   'Compare sole proprietorship, partnership, LLP and company forms of ownership.',
+   'Explain the steps of strategic planning, and harvesting and exit strategies.',
+   'Explain venture capital, angel investment, crowdfunding, bootstrapping and incubators.',
+   'Write a note on government schemes that support start-ups and MSMEs.']},
+ rev:{n:'Revision',sh:'Revision'}
+};
+const EL={
+ A:{c:'BCA 504 A',n:'Full Stack Development',sh:'Full Stack',m:'70 external + 30 internal · 3 credits',
+  x:'Then write by hand: an Express REST API with GET and POST routes, a React counter with useState, and a SQL query with an INNER JOIN.',
+  u:[['Intro to full stack','Web basics, client-server model, HTTP and HTTPS, frontend vs backend vs full stack, LAMP, MERN, MEAN and Django stacks, Git, GitHub, VS Code, Node.js, version control and package managers'],
+   ['Frontend','HTML5 elements, forms, media and semantic tags; CSS3 styling, responsive design, Flexbox, Grid; JavaScript basics, DOM manipulation, ES6+, events, promises, async/await'],
+   ['React.js','JSX and components, props and state, event handling, hooks, routing, UI/UX principles'],
+   ['Backend','Node.js modules and event-driven architecture, Express middleware and routing, RESTful APIs, API integration, error handling and security'],
+   ['Database','MySQL, keys and constraints, CRUD, joins, transactions, connecting a backend to the database']],
+  q:['Explain the client-server model and how HTTP and HTTPS work.',
+   'Differentiate frontend, backend and full-stack development. Compare MERN, MEAN, LAMP and Django.',
+   'Explain Git and its common commands. What is a package manager?',
+   'Explain HTML5 semantic tags and forms with examples.',
+   'Compare Flexbox and Grid. How do you make a page responsive?',
+   'Explain ES6 features: let and const, arrow functions, destructuring, modules, classes.',
+   'Explain promises and async/await with an example. What is the event loop?',
+   'Explain JSX, components, props and state in React.',
+   'Explain the React hooks useState and useEffect, and routing in React.',
+   'Explain the event-driven architecture and module system of Node.js.',
+   'What is middleware in Express? Build a REST API with CRUD routes.',
+   'Explain keys and constraints, the types of joins, and transactions in MySQL.']},
+ B:{c:'BCA 504 B',n:'Data Mining & Data Warehousing',sh:'Data Mining',m:'70 external + 30 internal · 3 credits',
+  x:'Then solve numericals by hand: Apriori on a five-transaction dataset, information gain for one split, and two iterations of k-means.',
+  u:[['Data mining basics','What data mining is, functionalities, pattern interestingness, classification of systems, major issues; why preprocess, data cleaning, integration and transformation, data reduction'],
+   ['Data warehouse','OLTP vs OLAP, what a data warehouse is, the multidimensional data model, warehouse architecture and implementation, data marts'],
+   ['DMQL and association rules','Data mining primitives, DMQL, GUIs based on DMQL, data mining system architecture; association rule mining, single-dimensional Boolean rules, constraint-based mining'],
+   ['Classification and clustering','Classification vs prediction, decision tree induction, Bayesian classification, classification by backpropagation; cluster analysis, partitioning and hierarchical methods, outlier analysis'],
+   ['Applications and trends','Data mining applications, social impacts, trends in data mining']],
+  q:['What is data mining? Explain the KDD process and data mining functionalities.',
+   'Why preprocess data? Explain data cleaning, integration, transformation and reduction.',
+   'Differentiate OLTP and OLAP.',
+   'Explain the three-tier data warehouse architecture. What is a data mart?',
+   'Explain the star, snowflake and fact constellation schemas.',
+   'Explain the OLAP operations: roll-up, drill-down, slice, dice and pivot.',
+   'Explain data mining primitives and DMQL. Describe the architecture of a data mining system.',
+   'Explain the Apriori algorithm with a worked example. Define support and confidence.',
+   'Explain decision tree induction using information gain.',
+   'Explain Bayesian classification with an example.',
+   'Explain k-means and hierarchical clustering. What is outlier analysis?',
+   'Discuss the applications, social impacts and trends of data mining.']},
+ C:{c:'BCA 504 C',n:'Computer Graphics',sh:'Graphics',m:'70 external + 30 internal · 3 credits',
+  x:'Then solve numericals by hand: DDA and Bresenham line points, one octant of a midpoint circle, a 2D rotation about a point, and a Cohen-Sutherland clip.',
+  u:[['Display and input devices','Raster scan and storage tube displays, refreshing, flicker, interlacing, colour monitors, display processors, resolution, printers, keyboard, mouse, scanner, tablets, joysticks, positioning, rubber-band and dragging techniques'],
+   ['Scan conversion','Image representation, line drawing with simple DDA and Bresenham, circle drawing with symmetric DDA and Bresenham, parametric curves, Bezier and B-spline methods'],
+   ['Transformations and projections','2D and 3D coordinate systems, translation, rotation, scaling, reflection, inverse and composite transformations, world and screen coordinates, parallel and perspective projection'],
+   ['Clipping and rendering','Point, line and polygon clipping, hidden surface elimination, illumination, diffuse and specular reflection, Phong and Gouraud shading, ray tracing, RGB, YIQ, CMY and HSV'],
+   ['Multimedia','Multimedia components and hardware, SCSI, IDE, MCI, data and file formats: RTF, TIFF, MIDI, JPEG, DIB, MPEG, multimedia, presentation and authoring tools']],
+  q:['Differentiate raster scan and random scan displays. Explain refresh, flicker and interlacing.',
+   'Explain how colour CRT monitors and display processors work.',
+   'Explain interactive input techniques: positioning, rubber-band and dragging.',
+   'Explain the DDA line drawing algorithm with an example.',
+   'Explain Bresenham’s line drawing algorithm with an example.',
+   'Explain Bresenham’s (midpoint) circle drawing algorithm.',
+   'Compare Bezier and B-spline curves.',
+   'Explain 2D transformations in homogeneous coordinates and derive rotation about an arbitrary point.',
+   'Explain 3D transformations, and compare parallel and perspective projection.',
+   'Explain Cohen-Sutherland line clipping and Sutherland-Hodgman polygon clipping.',
+   'Explain the basic illumination model, and compare Gouraud and Phong shading.',
+   'Explain the RGB, CMY, YIQ and HSV colour models, and write notes on multimedia file formats.']}
+};
+const ORDER=['java','cloud','ngai','el','dl','lsm','nvd'];
+const DAYS=[
+ {d:13,f:'Leadership + set-up',s:[
+  {w:'Afternoon',s:'lsm',l:'Mod 1–2',t:'First 20 minutes: collect the last three years’ papers for all seven subjects. Then Module 1: what leadership is, traits, born vs made, leadership styles, motivation, teamwork, negotiation, networking. Module 2: planning, organising teams, delegation, conflict management, self-awareness, self-regulation.'},
+  {w:'Evening',s:'lsm',l:'Mod 3–5',t:'Module 3: types of entrepreneurship, traits, business plan, idea validation, pitch. Module 4: emotional and social intelligence, design-thinking stages. Module 5: ethics, ethical decision-making, lessons from a leader’s biography. Write one full answer on leadership styles.'}]},
+ {d:14,f:'Advance Java, part 1',s:[
+  {w:'Morning',s:'java',l:'U1 JDBC',t:'JDBC architecture, the four driver types, connection steps, connection pooling, Statement vs PreparedStatement vs CallableStatement, batch processing. Write a full JDBC insert-and-select program from memory.'},
+  {w:'Afternoon',s:'java',l:'U2 Servlets',t:'Servlet life cycle (init, service, destroy) with diagram, servlet container, ServletConfig vs ServletContext, init and context parameters, GET vs POST, reading HTML form data. Write the hit-counter servlet.'},
+  {w:'Evening',s:'java',l:'U3 JSP',t:'JSP life cycle, expressions, scriptlets and declarations, page, include and taglib directives, standard actions, the nine implicit objects, JSTL and custom tags, Expression Language.'}]},
+ {d:15,f:'Java, part 2 + Cloud begins',s:[
+  {w:'Morning',s:'java',l:'U4–5',t:'MVC in Java web apps, session tracking (HttpSession, cookies, URL rewriting, hidden fields), JSF architecture and managed beans. Spring IoC and DI, AOP terms, Spring MVC request flow, Hibernate architecture, ORM mapping, HQL.'},
+  {w:'Afternoon',s:'java',l:'Practice',t:'Timed practice: answer five long Java questions in 90 minutes from past papers or the high-yield list. Mark the gaps and fix them from your notes.'},
+  {w:'Evening',s:'cloud',l:'U1',t:'Definition and essential characteristics, enabling technologies, history, components, migration challenges, risks and approaches, ethical issues, business impact and economics, networking for the cloud, cloud and IoT.'}]},
+ {d:16,f:'Cloud Computing',s:[
+  {w:'Morning',s:'cloud',l:'U2',t:'Cloud reference model, IaaS, PaaS and SaaS, public, private, hybrid and community clouds, data-centre design, compute and storage cloud design, MapReduce with the word-count example, Hadoop, Google App Engine.'},
+  {w:'Afternoon',s:'cloud',l:'U3',t:'Virtualization: definition, benefits, implementation levels, Type 1 vs Type 2 hypervisors, VMware, KVM, Xen, full vs para-virtualization, CPU, memory and I/O virtualization, virtual clusters, server, desktop, network and data-centre virtualization.'},
+  {w:'Evening',s:'cloud',l:'U4–5',t:'Security fundamentals and services, design principles, challenges and security architecture, legal issues, business continuity and disaster recovery, threats, SLA, trust management. Then AWS, Google App Engine, Azure, Aneka and cloud applications.'}]},
+ {d:17,f:'Cloud wrap-up + Deep Learning',s:[
+  {w:'Morning',s:'cloud',l:'Practice',t:'Timed past-paper answers, then draw five diagrams from memory: reference model, service-model stack, hypervisor types, MapReduce flow, Aneka architecture.'},
+  {w:'Afternoon',s:'dl',l:'U1–2',t:'Neuron and perceptron, feed-forward networks, limits of linear neurons, sigmoid, tanh, ReLU and softmax, gradient descent, delta rule, learning rate. Backpropagation (derive it), SGD vs mini-batch, train, validation and test sets, overfitting, dropout, early stopping.'},
+  {w:'Evening',s:'dl',l:'U3',t:'Local minima, model identifiability, spurious minima, flat regions and saddle points, momentum, learning-rate adaptation with AdaGrad, RMSProp and Adam.'}]},
+ {d:18,f:'Deep Learning + Next Gen AI',s:[
+  {w:'Morning',s:'dl',l:'U4–5',t:'CNN architecture: convolution, stride, padding, pooling, the output-size formula, batch normalization, visualising filters, embeddings. Autoencoders (denoising, sparse), RNNs, vanishing gradients, LSTM gates, attention.'},
+  {w:'Afternoon',s:'dl',l:'Practice',t:'Past-paper answers plus three numericals: a perceptron weight update, a CNN output size, and one backprop step on a tiny network.'},
+  {w:'Evening',s:'ngai',l:'U1',t:'Evolution of AI, symbolic vs statistical vs connectionist AI, ML basics, deep learning architecture, foundation models and LLMs, prompt engineering (zero-shot, few-shot, chain-of-thought), PyTorch, TensorFlow, Hugging Face, GPU, TPU and cloud AI.'}]},
+ {d:19,f:'Next Gen AI',s:[
+  {w:'Morning',s:'ngai',l:'U2',t:'Transformer and self-attention (query, key, value, multi-head), GPT, LLaMA, Gemini, Claude, the RAG pipeline, multimodal AI, AI agents, diffusion models, image, audio and video generation, fine-tuning, PEFT and LoRA, model evaluation.'},
+  {w:'Afternoon',s:'ngai',l:'U3–4',t:'Reinforcement learning, multi-agent systems, agentic AI, robotics and autonomous vehicles, digital twins, Edge AI and TinyML, smart cities, federated learning, cyber-physical systems. Then XAI (SHAP, LIME), responsible AI, bias, privacy-preserving AI, adversarial ML, governance, green AI.'},
+  {w:'Evening',s:'ngai',l:'U5 + practice',t:'AI in healthcare, finance, manufacturing, cybersecurity, space and defence, humanoid robots, quantum AI, neuromorphic computing, human-AI collaboration, AGI, research trends. Then write full answers on transformers and RAG.'}]},
+ {d:20,f:'{el} + New Venture',s:[
+  {w:'Morning',s:'el',l:'U1–3',u:[0,1,2]},
+  {w:'Afternoon',s:'el',l:'U4–5',u:[3,4],x:1},
+  {w:'Evening',s:'nvd',l:'U1–5',t:'John Kao’s model, creativity and innovation, franchising, feasibility analysis, business plan and business model, forms of ownership, strategic planning, exit strategies, funding: venture capital, angels, crowdfunding, bootstrapping, incubators, government schemes.'}]},
+ {d:21,f:'Full revision',s:[
+  {w:'Morning',s:'rev',l:'Java + Cloud',t:'Revise Advance Java and Cloud Computing from your one-page notes. Redo every question you got wrong and draw all the diagrams once.'},
+  {w:'Afternoon',s:'rev',l:'DL + Next Gen AI',t:'Revise Deep Learning and Next Gen AI. Redo the numericals and backprop steps, and draw the CNN, LSTM, transformer and RAG diagrams.'},
+  {w:'Evening',s:'rev',l:'Rest + paper 1',t:'Quick pass of your elective, Leadership and New Venture Development, then spend the last hour on whichever paper is first on 22 Dec. Pack admit card, ID and pens. Sleep by 11 pm.'}]}
+];
+let st={done:{},el:'A',sub:'java'};
+try{const v=JSON.parse(localStorage.getItem(KEY)||'null');if(v&&typeof v==='object'){if(v.done&&typeof v.done==='object')st.done=v.done;if(EL[v.el])st.el=v.el;if(ORDER.includes(v.sub))st.sub=v.sub}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const sub=k=>k==='el'?EL[st.el]:S[k];
+const wd=d=>new Date(2026,11,d).toLocaleDateString('en-GB',{weekday:'short'});
+const now=new Date();
+const t0=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const left=Math.round((new Date(2026,11,22)-t0)/864e5);
+const ti=(t0.getFullYear()===2026&&t0.getMonth()===11)?DAYS.findIndex(D=>D.d===t0.getDate()):-1;
+const W=['Morning','Afternoon','Evening'];
+const ALL=DAYS.flatMap(D=>D.s.map((x,k)=>D.d+'-'+k));
+const focus=D=>D.f.replace('{el}',EL[st.el].sh);
+const txt=x=>{
+ if(x.s!=='el')return x.t;
+ const e=EL[st.el];
+ return x.u.map(i=>'Unit '+(i+1)+' '+e.u[i][0]+': '+e.u[i][1]).join('. ')+'. '+(x.x?e.x:'Make one-page notes and answer one question per unit.');
+};
+const task=(x,id,p)=>{const on=!!st.done[id];return `<label class="task${on?' done':''}" data-t="${id}" for="${p}${id}"><input type="checkbox" id="${p}${id}" data-id="${id}"${on?' checked':''}><span><small>${x.w} · ${sub(x.s).n}</small>${txt(x)}</span></label>`};
+const card=(D,i,p)=>`<article class="day${i===ti?' today':''}"${p==='c'?` id="d${D.d}"`:''}><header><span>${wd(D.d)} ${D.d} Dec${i===ti?' · today':''}</span><h3>${focus(D)}</h3></header>${D.s.map((x,k)=>task(x,D.d+'-'+k,p)).join('')}</article>`;
+function strip(){
+ let h='<div class="g"><div class="rh"></div>'+DAYS.map((D,i)=>`<div class="dh${i===ti?' now':''}">${wd(D.d)}<b>${D.d} Dec</b></div>`).join('');
+ for(const w of W){
+  h+=`<div class="rh">${w}</div>`+DAYS.map(D=>{
+   const k=D.s.findIndex(x=>x.w===w);
+   if(k<0)return '<div class="cell empty"></div>';
+   const x=D.s[k],id=D.d+'-'+k;
+   return `<button type="button" class="cell${st.done[id]?' done':''}" data-cell="${id}" data-go="${D.d}"><b>${sub(x.s).sh}</b>${x.l}</button>`;
+  }).join('');
+ }
+ $('#strip').innerHTML=h+'</div>';
+}
+function today(){
+ const b=$('#todaybox');
+ if(ti>=0){b.innerHTML='<h2>Today’s sessions</h2>'+card(DAYS[ti],ti,'t');return}
+ if(left>9){b.innerHTML='<h2>First study day</h2>'+card(DAYS[0],0,'t');return}
+ b.innerHTML='<h2>Exams are under way</h2><p>Use the between-papers routine below: before each paper, revise that subject’s one-page notes, answer its high-yield questions and draw every diagram once.</p>';
+}
+function subj(){
+ $('#tabs').innerHTML=ORDER.map(k=>`<button type="button" class="chip" id="tab-${k}" data-sub="${k}" aria-pressed="${k===st.sub}">${sub(k).sh}</button>`).join('');
+ const s=sub(st.sub),mod=st.sub==='lsm'?'Module':'Unit';
+ $('#sp').innerHTML=`<header class="sh"><span>${s.c} · ${s.m}</span><h3>${s.n}</h3></header><div class="cols"><div><h4>Units</h4><ol class="units">${s.u.map((u,i)=>`<li><b>${mod} ${i+1} · ${u[0]}</b>${u[1]}</li>`).join('')}</ol></div><div><h4>High-yield questions</h4><ol class="qs">${s.q.map(q=>`<li>${q}</li>`).join('')}</ol></div></div>`;
+}
+function prog(){
+ const n=ALL.filter(id=>st.done[id]).length;
+ $('#pbar').style.width=(100*n/ALL.length)+'%';
+ $('#ptxt').textContent=`${n} of ${ALL.length} sessions done`;
+}
+function pick(){document.querySelectorAll('[data-el]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.el===st.el)))}
+function renderAll(){strip();today();$('#days').innerHTML=DAYS.map((D,i)=>card(D,i,'c')).join('');subj();pick();prog()}
+$('#left').textContent=String(Math.max(left,0));
+$('#llab').textContent=left>1?`days to the first paper, ${wd(22)} 22 Dec`:left===1?`day to the first paper, ${wd(22)} 22 Dec`:left===0?'The first paper is today':'Exams are under way';
+document.addEventListener('change',e=>{
+ const c=e.target.closest('input[data-id]');if(!c)return;
+ const id=c.dataset.id;
+ if(c.checked)st.done[id]=1;else delete st.done[id];
+ save();
+ document.querySelectorAll(`input[data-id="${id}"]`).forEach(i=>{i.checked=c.checked});
+ document.querySelectorAll(`[data-t="${id}"]`).forEach(l=>l.classList.toggle('done',c.checked));
+ document.querySelectorAll(`[data-cell="${id}"]`).forEach(b=>b.classList.toggle('done',c.checked));
+ prog();
+});
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');
+ if(g){const d=document.getElementById('d'+g.dataset.go);if(d)d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'});return}
+ const s=e.target.closest('[data-sub]');
+ if(s){st.sub=s.dataset.sub;save();subj();const f=document.getElementById('tab-'+st.sub);if(f)f.focus();return}
+ const l=e.target.closest('[data-el]');
+ if(l){st.el=l.dataset.el;save();renderAll()}
+});
+renderAll();
+}
+</script>
+</body>
+</html>
